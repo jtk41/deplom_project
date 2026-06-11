@@ -1,0 +1,195 @@
+{% extends 'lobbys/base.html' %}
+{% load static %}
+
+{% block title %}Турнир - {{ lobby.lobby_name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .question-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: #1e293b;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    
+    .question-text {
+        font-size: 22px;
+        color: #f1f5f9;
+        margin-bottom: 25px;
+        line-height: 1.4;
+        text-align: center;
+    }
+    
+    .question-image {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+    
+    .question-image img {
+        max-width: 100%;
+        max-height: 300px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    
+    .options {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+    
+    .option-btn {
+        background: #334155;
+        border: 2px solid #475569;
+        padding: 15px 20px;
+        border-radius: 12px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-align: left;
+        color: #f1f5f9;
+    }
+    
+    .option-btn:hover {
+        background: #3b82f6;
+        border-color: #60a5fa;
+        transform: scale(1.01);
+    }
+    
+    .answer-input {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    
+    .answer-input input {
+        flex: 1;
+        padding: 15px;
+        background: #0f172a;
+        border: 2px solid #334155;
+        border-radius: 12px;
+        font-size: 18px;
+        color: #f1f5f9;
+        text-transform: uppercase;
+    }
+    
+    .answer-input input:focus {
+        outline: none;
+        border-color: #3b82f6;
+    }
+    
+    .btn-submit {
+        background: #10b981;
+        color: white;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .btn-submit:hover {
+        background: #059669;
+        transform: scale(1.02);
+    }
+    
+    .progress {
+        margin-bottom: 25px;
+        text-align: center;
+        color: #94a3b8;
+        font-size: 14px;
+    }
+    
+    .timer {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 24px;
+        font-weight: bold;
+        color: #f59e0b;
+    }
+    
+    .timer.warning {
+        color: #ef4444;
+        animation: pulse 0.5s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+    
+    .score {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #10b981;
+        font-size: 16px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="question-container">
+    <div class="progress">
+        Вопрос {{ question_number }} из {{ total_questions }}
+    </div>
+    
+    <div class="score">
+        Очков набрано: {% for ans in user_answers %}{% if ans.is_correct %}+{{ ans.points_earned }} {% endif %}{% endfor %}
+    </div>
+    
+    <div class="timer" id="timer">
+        ⏱️ 30 сек
+    </div>
+    
+    {% if show_text %}
+    <div class="question-text">
+        {{ question.text }}
+    </div>
+    {% endif %}
+    
+    {% if show_image %}
+    <div class="question-image">
+        <img src="/media/{{ question.image }}" alt="Изображение к вопросу" onerror="this.style.display='none'">
+    </div>
+    {% endif %}
+    
+    <form method="post" id="answerForm">
+        {% csrf_token %}
+        <div class="answer-input">
+            <input type="text" name="answer" placeholder="Поле для ввода ответа" maxlength="10" autocomplete="off" required>
+            <input type="hidden" name="time_spent" id="time_spent" value="0">
+        </div>
+        <button type="submit" class="btn-submit">Ответить →</button>
+    </form>
+</div>
+
+<script>
+    let timeLeft = 30;
+    const timerDisplay = document.getElementById('timer');
+    const timeSpentInput = document.getElementById('time_spent');
+    const startTime = Date.now();
+    
+    const timer = setInterval(function() {
+        timeLeft = 30 - Math.floor((Date.now() - startTime) / 1000);
+        timeSpentInput.value = 30 - timeLeft;
+        
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            timerDisplay.innerHTML = '⏰ Время вышло!';
+            timerDisplay.classList.add('warning');
+            document.getElementById('answerForm').submit();
+        } else {
+            timerDisplay.innerHTML = `⏱️ ${timeLeft} сек`;
+            if (timeLeft <= 5) {
+                timerDisplay.classList.add('warning');
+            } else {
+                timerDisplay.classList.remove('warning');
+            }
+        }
+    }, 1000);
+</script>
+{% endblock %}

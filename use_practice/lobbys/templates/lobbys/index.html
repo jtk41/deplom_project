@@ -1,0 +1,145 @@
+{% extends 'lobbys/base.html' %}
+{% load static %}
+
+{% block title %}Главная - ЕГЭ История{% endblock %}
+
+{% block content %}
+<!-- Турниры - карточки -->
+<div class="tournaments-section">
+    <div class="tournaments-grid">
+        <!-- Ежедневный турнир -->
+        <div class="tournament-card" data-type="daily" onclick="window.location.href='{% if tournaments.0.status == 'active' and tournaments.0.can_participate %}{% url 'lobbys:join_tournament' tournaments.0.id %}{% else %}#{% endif %}'">
+            <div class="card-icon">📅</div>
+            <div class="card-title">Ежедневный турнир</div>
+            <div class="card-theme">{{ tournaments.0.theme }}</div>
+            <div class="card-time">{{ tournaments.0.time_info }}</div>
+            <div class="card-level">Уровень 1</div>
+            {% if tournaments.0.status == 'active' %}
+                <div class="status-badge active">▶ ИДЁТ СЕЙЧАС</div>
+                <div class="attempts-info">
+                    🎲 Попыток осталось: {{ tournaments.0.remaining_attempts }}
+                </div>
+                {% if is_authenticated %}
+                    {% if tournaments.0.can_participate %}
+                        <a href="{% url 'lobbys:join_tournament' tournaments.0.id %}" class="btn-join-tournament">УЧАСТВОВАТЬ</a>
+                    {% else %}
+                        <div class="disabled-reason">{{ tournaments.0.disabled_reason }}</div>
+                        <button class="btn-join-tournament disabled" disabled>НЕДОСТУПНО</button>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'lobbys:login' %}" class="btn-join-tournament">ВОЙТИ ДЛЯ УЧАСТИЯ</a>
+                {% endif %}
+            {% elif tournaments.0.status == 'upcoming' %}
+                <div class="status-badge upcoming">⏳ СКОРО</div>
+                <button class="btn-join-tournament disabled" disabled>ОЖИДАЙТЕ</button>
+            {% else %}
+                <div class="status-badge finished">✅ ЗАВЕРШЁН</div>
+                <button class="btn-join-tournament disabled" disabled>ЗАВЕРШЁН</button>
+            {% endif %}
+        </div>
+
+        <!-- Еженедельный турнир -->
+        <div class="tournament-card" data-type="weekly" onclick="window.location.href='{% if tournaments.1.status == 'active' and tournaments.1.can_participate %}{% url 'lobbys:join_tournament' tournaments.1.id %}{% else %}#{% endif %}'">
+            <div class="card-icon">📊</div>
+            <div class="card-title">Еженедельный турнир</div>
+            <div class="card-theme">{{ tournaments.1.theme }}</div>
+            <div class="card-time">{{ tournaments.1.time_info }}</div>
+            <div class="card-level">Уровень 2</div>
+            {% if tournaments.1.status == 'active' %}
+                <div class="status-badge active">▶ ИДЁТ СЕЙЧАС</div>
+                <div class="attempts-info">
+                    🎲 Попыток осталось: {{ tournaments.1.remaining_attempts }}
+                </div>
+                {% if is_authenticated %}
+                    {% if tournaments.1.can_participate %}
+                        <a href="{% url 'lobbys:join_tournament' tournaments.1.id %}" class="btn-join-tournament">УЧАСТВОВАТЬ</a>
+                    {% else %}
+                        <div class="disabled-reason">{{ tournaments.1.disabled_reason }}</div>
+                        <button class="btn-join-tournament disabled" disabled>НЕДОСТУПНО</button>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'lobbys:login' %}" class="btn-join-tournament">ВОЙТИ ДЛЯ УЧАСТИЯ</a>
+                {% endif %}
+            {% elif tournaments.1.status == 'upcoming' %}
+                <div class="status-badge upcoming">⏳ СКОРО</div>
+                <button class="btn-join-tournament disabled" disabled>ОЖИДАЙТЕ</button>
+            {% else %}
+                <div class="status-badge finished">✅ ЗАВЕРШЁН</div>
+                <button class="btn-join-tournament disabled" disabled>ЗАВЕРШЁН</button>
+            {% endif %}
+        </div>
+
+        <!-- Ежемесячный турнир -->
+        <div class="tournament-card" data-type="monthly" onclick="window.location.href='{% if tournaments.2.status == 'active' and tournaments.2.can_participate %}{% url 'lobbys:join_tournament' tournaments.2.id %}{% else %}#{% endif %}'">
+            <div class="card-icon">📆</div>
+            <div class="card-title">Ежемесячный турнир</div>
+            <div class="card-theme">{{ tournaments.2.theme }}</div>
+            <div class="card-time">{{ tournaments.2.time_info }}</div>
+            <div class="card-level">Уровень 3</div>
+            {% if tournaments.2.status == 'active' %}
+                <div class="status-badge active">▶ ИДЁТ СЕЙЧАС</div>
+                <div class="attempts-info">
+                    🎲 Попыток осталось: {{ tournaments.2.remaining_attempts }}
+                </div>
+                {% if is_authenticated %}
+                    {% if tournaments.2.can_participate %}
+                        <a href="{% url 'lobbys:join_tournament' tournaments.2.id %}" class="btn-join-tournament">УЧАСТВОВАТЬ</a>
+                    {% else %}
+                        <div class="disabled-reason">{{ tournaments.2.disabled_reason }}</div>
+                        <button class="btn-join-tournament disabled" disabled>НЕДОСТУПНО</button>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'lobbys:login' %}" class="btn-join-tournament">ВОЙТИ ДЛЯ УЧАСТИЯ</a>
+                {% endif %}
+            {% elif tournaments.2.status == 'upcoming' %}
+                <div class="status-badge upcoming">⏳ СКОРО</div>
+                <button class="btn-join-tournament disabled" disabled>ОЖИДАЙТЕ</button>
+            {% else %}
+                <div class="status-badge finished">✅ ЗАВЕРШЁН</div>
+                <button class="btn-join-tournament disabled" disabled>ЗАВЕРШЁН</button>
+            {% endif %}
+        </div>
+
+        <!-- Ежегодный турнир -->
+        <div class="tournament-card" data-type="yearly" onclick="window.location.href='{% if tournaments.3.status == 'active' and tournaments.3.can_participate %}{% url 'lobbys:join_tournament' tournaments.3.id %}{% else %}#{% endif %}'">
+            <div class="card-icon">🏆</div>
+            <div class="card-title">Ежегодный турнир</div>
+            <div class="card-theme">{{ tournaments.3.theme }}</div>
+            <div class="card-time">{{ tournaments.3.time_info }}</div>
+            <div class="card-level">Уровень 4</div>
+            {% if tournaments.3.status == 'active' %}
+                <div class="status-badge active">▶ ИДЁТ СЕЙЧАС</div>
+                <div class="attempts-info">
+                    🎲 Попыток осталось: {{ tournaments.3.remaining_attempts }}
+                </div>
+                {% if is_authenticated %}
+                    {% if tournaments.3.can_participate %}
+                        <a href="{% url 'lobbys:join_tournament' tournaments.3.id %}" class="btn-join-tournament">УЧАСТВОВАТЬ</a>
+                    {% else %}
+                        <div class="disabled-reason">{{ tournaments.3.disabled_reason }}</div>
+                        <button class="btn-join-tournament disabled" disabled>НЕДОСТУПНО</button>
+                    {% endif %}
+                {% else %}
+                    <a href="{% url 'lobbys:login' %}" class="btn-join-tournament">ВОЙТИ ДЛЯ УЧАСТИЯ</a>
+                {% endif %}
+            {% elif tournaments.3.status == 'upcoming' %}
+                <div class="status-badge upcoming">⏳ СКОРО</div>
+                <button class="btn-join-tournament disabled" disabled>ОЖИДАЙТЕ</button>
+            {% else %}
+                <div class="status-badge finished">✅ ЗАВЕРШЁН</div>
+                <button class="btn-join-tournament disabled" disabled>ЗАВЕРШЁН</button>
+            {% endif %}
+        </div>
+
+        <!-- Пользовательские лобби -->
+        <div class="tournament-card" data-type="user" onclick="window.location.href='{% url 'lobbys:user_lobbies' %}'">
+            <div class="card-icon">👥</div>
+            <div class="card-title">Пользовательские лобби</div>
+            <div class="card-theme">Создавайте свои игры с друзьями</div>
+            <div class="card-time">Доступно 24/7</div>
+            <div class="card-level">Любой уровень</div>
+            <div class="card-badge info">ДОСТУПНО ВСЕМ</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

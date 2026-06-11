@@ -1,0 +1,64 @@
+{% extends 'lobbys/base.html' %}
+
+{% block title %}Лобби {{ lobby.lobby_name }}{% endblock %}
+
+{% block content %}
+<div class="lobby-detail">
+    <h1>{{ lobby.lobby_name }}</h1>
+    <p><strong>Создатель:</strong> {{ lobby.user.nickname }}</p>
+    <p><strong>Тип:</strong> {{ lobby.lobby_type.name }}</p>
+    <p><strong>Статус:</strong> 
+        {% if lobby.status == 'waiting' %}⏳ Ожидание игроков
+        {% elif lobby.status == 'active' %}🎮 Игра идёт
+        {% elif lobby.status == 'finished' %}✅ Завершено
+        {% elif lobby.status == 'cancelled' %}❌ Отменено
+        {% endif %}
+    </p>
+    
+    {% if not is_finished and lobby.status != 'cancelled' %}
+        {% if lobby.status == 'waiting' %}
+            {% if not is_in_lobby and is_authenticated %}
+                {% if lobby.password %}
+                    <form method="post" action="{% url 'lobbys:join_lobby' lobby.id %}">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label>Пароль:</label>
+                            <input type="password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn-join">Присоединиться</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{% url 'lobbys:join_lobby' lobby.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-join">Присоединиться</button>
+                    </form>
+                {% endif %}
+            {% endif %}
+            
+            {% if is_in_lobby %}
+                <a href="{% url 'lobbys:leave_lobby' lobby.id %}" class="btn-leave" 
+                   onclick="return confirm('Вы уверены, что хотите покинуть лобби?')">Покинуть лобби</a>
+            {% endif %}
+            
+            {% if is_creator %}
+                <a href="{% url 'lobbys:start_lobby' lobby.id %}" class="btn-start" 
+                   onclick="return confirm('Начать игру? После начала присоединиться будет нельзя.')">Начать игру</a>
+                <a href="{% url 'lobbys:cancel_lobby' lobby.id %}" class="btn-cancel" 
+                   onclick="return confirm('Отменить лобби? Это действие нельзя отменить.')">Отменить лобби</a>
+            {% endif %}
+        {% elif lobby.status == 'active' %}
+            <p>🎮 Игра уже началась!</p>
+            {% if is_creator %}
+                <a href="{% url 'lobbys:finish_lobby' lobby.id %}" class="btn-finish" 
+                   onclick="return confirm('Завершить игру?')">Завершить игру</a>
+            {% endif %}
+        {% endif %}
+    {% elif lobby.status == 'finished' %}
+        <p>✅ Игра завершена. Спасибо за участие!</p>
+    {% elif lobby.status == 'cancelled' %}
+        <p>❌ Лобби было отменено.</p>
+    {% endif %}
+    
+    <a href="{% url 'lobbys:index' %}" class="btn-back">← Назад к списку</a>
+</div>
+{% endblock %}

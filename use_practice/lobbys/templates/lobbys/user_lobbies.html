@@ -1,0 +1,64 @@
+{% extends 'lobbys/base.html' %}
+{% load static %}
+
+{% block title %}Пользовательские лобби{% endblock %}
+
+{% block content %}
+<div class="construction-container">
+    <div class="construction-card">
+        <div class="construction-icon">🚧</div>
+        <h1>В разработке</h1>
+        <p>Функционал пользовательских лобби появится в ближайшее время.</p>
+        <p>Следите за обновлениями!</p>
+        <a href="{% url 'lobbys:index' %}" class="btn-back">← Вернуться на главную</a>
+    </div>
+</div>
+
+<style>
+    .construction-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 60vh;
+    }
+    
+    .construction-card {
+        background: #1e293b;
+        border-radius: 20px;
+        padding: 50px;
+        text-align: center;
+        max-width: 500px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    
+    .construction-icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+    }
+    
+    .construction-card h1 {
+        color: #f1f5f9;
+        margin-bottom: 15px;
+    }
+    
+    .construction-card p {
+        color: #94a3b8;
+        margin-bottom: 10px;
+    }
+    
+    .btn-back {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 10px 20px;
+        background: #3b82f6;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background 0.2s;
+    }
+    
+    .btn-back:hover {
+        background: #2563eb;
+    }
+</style>
+{% endblock %}

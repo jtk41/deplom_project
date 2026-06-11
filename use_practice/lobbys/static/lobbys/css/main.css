@@ -1,0 +1,533 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: #0f172a;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+    flex: 1;
+    width: 100%;
+}
+
+/* Header */
+.header {
+    background: #1e293b;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.user-info a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.btn-login { background: #10b981; }
+.btn-login:hover { background: #059669; transform: scale(1.02); }
+
+.btn-logout { background: #ef4444; }
+.btn-logout:hover { background: #dc2626; }
+
+.btn-register { background: #3b82f6; }
+.btn-register:hover { background: #2563eb; }
+
+/* Footer */
+.footer {
+    background: #1e293b;
+    color: #94a3b8;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    width: 100%;
+    font-size: 14px;
+}
+
+/* Турниры - сетка карточек */
+.tournaments-section {
+    padding: 20px 0;
+}
+
+.tournaments-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+/* Карточка */
+.tournament-card {
+    background: #1e293b;
+    border-radius: 20px;
+    padding: 25px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+.tournament-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+    border-color: rgba(56,189,248,0.3);
+}
+
+/* Цветовые темы карточек */
+.tournament-card[data-type="daily"] { border-top: 4px solid #3b82f6; }
+.tournament-card[data-type="weekly"] { border-top: 4px solid #8b5cf6; }
+.tournament-card[data-type="monthly"] { border-top: 4px solid #ec4899; }
+.tournament-card[data-type="yearly"] { border-top: 4px solid #f59e0b; }
+.tournament-card[data-type="user"] { border-top: 4px solid #10b981; }
+
+.card-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #f1f5f9;
+    margin-bottom: 8px;
+}
+
+.card-theme {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.card-time {
+    font-size: 11px;
+    background: rgba(255,255,255,0.1);
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    color: #cbd5e1;
+}
+
+.card-level {
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.card-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.card-badge.active {
+    background: #10b981;
+    color: white;
+}
+
+.card-badge.upcoming {
+    background: #f59e0b;
+    color: white;
+}
+
+.card-badge.info {
+    background: #3b82f6;
+    color: white;
+}
+
+.card-error {
+    font-size: 10px;
+    color: #fca5a5;
+    margin-top: 10px;
+    background: rgba(239,68,68,0.2);
+    padding: 6px 10px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+/* Страница пользовательских лобби */
+.user-lobbies-header {
+    margin-bottom: 30px;
+}
+
+.user-lobbies-header h1 {
+    color: #f1f5f9;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.lobby-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.lobby-card {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.2s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.lobby-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    border-color: #38bdf8;
+}
+
+.lobby-card h3 {
+    margin: 0 0 10px;
+    color: #f1f5f9;
+    font-size: 18px;
+}
+
+.lobby-card p {
+    margin: 8px 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.empty-lobbies {
+    text-align: center;
+    padding: 60px;
+    background: #1e293b;
+    border-radius: 16px;
+    color: #94a3b8;
+}
+
+.empty-lobbies a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+/* Форма создания лобби */
+.create-lobby {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.create-lobby h3 {
+    margin-bottom: 20px;
+    color: #f1f5f9;
+    font-size: 18px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.form-row .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #f1f5f9;
+    transition: all 0.2s;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
+
+.btn-create {
+    background: #10b981;
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn-create:hover {
+    background: #059669;
+    transform: scale(1.02);
+}
+
+.btn-join {
+    display: inline-block;
+    background: #3b82f6;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    margin-top: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-join:hover {
+    background: #2563eb;
+}
+
+/* Деталка лобби */
+.lobby-detail {
+    background: #1e293b;
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.lobby-detail h1 {
+    color: #f1f5f9;
+    margin-bottom: 20px;
+}
+
+.lobby-detail p {
+    margin: 12px 0;
+    color: #94a3b8;
+}
+
+.btn-leave, .btn-start, .btn-finish, .btn-cancel, .btn-back {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-right: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-start { background: #10b981; color: white; }
+.btn-start:hover { background: #059669; }
+
+.btn-finish { background: #3b82f6; color: white; }
+.btn-finish:hover { background: #2563eb; }
+
+.btn-cancel { background: #f59e0b; color: white; }
+.btn-cancel:hover { background: #d97706; }
+
+.btn-leave { background: #ef4444; color: white; }
+.btn-leave:hover { background: #dc2626; }
+
+.btn-back { background: #475569; color: white; }
+.btn-back:hover { background: #334155; }
+
+/* Аутентификация */
+.auth-card {
+    max-width: 450px;
+    margin: 50px auto;
+    background: #1e293b;
+    padding: 35px;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #f1f5f9;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background: #2563eb;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.auth-link a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* Сообщения */
+.messages {
+    margin-bottom: 25px;
+}
+
+.message {
+    padding: 12px 18px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.message.success {
+    background: rgba(16,185,129,0.2);
+    color: #34d399;
+    border-left: 4px solid #10b981;
+}
+
+.message.error {
+    background: rgba(239,68,68,0.2);
+    color: #f87171;
+    border-left: 4px solid #ef4444;
+}
+
+.message.info {
+    background: rgba(59,130,246,0.2);
+    color: #60a5fa;
+    border-left: 4px solid #3b82f6;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .tournaments-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    
+    .tournaments-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .tournament-card {
+        padding: 20px;
+    }
+    
+    .card-icon {
+        font-size: 40px;
+    }
+    
+    .card-title {
+        font-size: 16px;
+    }
+    
+    .lobby-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .form-row .form-group {
+        margin-bottom: 15px;
+        width: 100%;
+    }
+    
+    .btn-create {
+        width: 100%;
+    }
+    
+    .auth-card {
+        margin: 30px 20px;
+        padding: 25px;
+    }
+
+    .attempts-info {
+    font-size: 13px;
+    color: #f1f5f9;
+    background: rgba(0,0,0,0.3);
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin: 10px 0;
+    text-align: center;
+    }
+}

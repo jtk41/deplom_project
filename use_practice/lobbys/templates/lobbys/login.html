@@ -1,0 +1,22 @@
+{% extends 'lobbys/base.html' %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <h2>Вход в систему</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Никнейм</label>
+            <input type="text" name="nickname" required>
+        </div>
+        <div class="form-group">
+            <label>Пароль</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit" class="btn-primary">Войти</button>
+    </form>
+    <p class="auth-link">Нет аккаунта? <a href="{% url 'lobbys:register' %}">Зарегистрироваться</a></p>
+</div>
+{% endblock %}
